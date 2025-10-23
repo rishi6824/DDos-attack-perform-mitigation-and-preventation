@@ -1,0 +1,33 @@
+# DDoS Lab Project Configuration
+# WARNING: For educational purposes only
+
+project:
+  name: "DDoS Lab Project"
+  version: "1.0.0"
+  description: "Educational DDoS simulation and mitigation lab"
+
+attack_simulation:
+  default_duration: 30
+  max_threads: 10
+  packet_delay: 0.001
+  
+detection:
+  traffic_window: 60
+  thresholds:
+    syn_flood: 1000
+    udp_flood: 500
+    http_flood: 100
+    dns_amplification: 200
+  
+mitigation:
+  auto_block: true
+  block_duration: 300
+  challenge_enabled: true
+  
+monitoring:
+  update_interval: 2
+  metrics_retention: 300
+  
+logging:
+  level: "INFO"
+  file: "ddos_lab.log"

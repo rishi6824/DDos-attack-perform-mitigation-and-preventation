@@ -1,0 +1,38 @@
+# DDoS Attack Profiles
+# These are simulation profiles for educational purposes
+
+attack_profiles:
+  syn_flood:
+    name: "SYN Flood"
+    description: "TCP SYN packet flood"
+    default_threads: 5
+    packets_per_thread: 1000
+    duration: 30
+    
+  udp_flood:
+    name: "UDP Flood"
+    description: "UDP packet flood"
+    default_threads: 3
+    packets_per_thread: 500
+    duration: 30
+    
+  http_flood:
+    name: "HTTP Flood"
+    description: "HTTP request flood"
+    default_threads: 10
+    requests_per_thread: 200
+    duration: 30
+    
+  dns_amplification:
+    name: "DNS Amplification"
+    description: "DNS query amplification attack"
+    default_threads: 5
+    queries_per_thread: 100
+    amplification_factor: 50
+    duration: 30
+    
+  slowloris:
+    name: "Slowloris"
+    description: "Slow HTTP headers attack"
+    max_connections: 150
+    duration: 60

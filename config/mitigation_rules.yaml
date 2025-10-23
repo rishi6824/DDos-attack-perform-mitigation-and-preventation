@@ -1,0 +1,28 @@
+# Mitigation Rules Configuration
+
+firewall_rules:
+  - description: "Block high SYN rate"
+    protocol: "syn"
+    action: "drop"
+    threshold: 1000
+    
+  - description: "Block high UDP rate"
+    protocol: "udp"
+    action: "drop"
+    threshold: 500
+    
+  - description: "Rate limit HTTP requests"
+    protocol: "http"
+    action: "limit"
+    threshold: 100
+
+rate_limits:
+  syn: 100    # SYN packets per second per IP
+  udp: 50     # UDP packets per second per IP
+  http: 10    # HTTP requests per second per IP
+  dns: 20     # DNS queries per second per IP
+
+challenge_response:
+  enabled: true
+  difficulty: 4
+  timeout: 30
